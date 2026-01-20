@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шахматка номеров - Domina Novosibirsk</title>
+    <style>
+        /* Domina Invest Color Palette */
+        :root {
+            --beige: #EDECE4;
+            --beige-dark: #E1E1D3;
+            --brown: #65564E;
+            --brown-dark: #40342E;
+            --gold: #A48D5A;
+            --gold-light: #C4A96A;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2a2420 0%, #40342E 50%, #1a1512 100%);
+            min-height: 100vh;
+            color: var(--beige);
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 20px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-top {
+            background-color: var(--beige);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            max-width: 180px;
+            height: auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--beige-dark);
+            font-size: 1.1rem;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--beige);
+        }
+
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+        }
+
+        .color-available {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+        }
+
+        .color-booked {
+            background: linear-gradient(135deg, var(--gold), #8a7548);
+        }
+
+        .color-sold {
+            background: linear-gradient(135deg, #6b5a52, var(--brown-dark));
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(237, 236, 228, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px 30px;
+            text-align: center;
+            border: 1px solid rgba(164, 141, 90, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        .stat-number.available { color: var(--gold); }
+        .stat-number.booked { color: var(--gold); }
+        .stat-number.sold { color: #8b7a72; }
+
+        .stat-label {
+            color: var(--beige-dark);
+            font-size: 0.9rem;
+        }
+
+        .floor-container {
+            margin-bottom: 25px;
+        }
+
+        .floor-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .floor-number {
+            background: var(--beige);
+            color: var(--brown-dark);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .floor-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--beige);
+        }
+
+        .rooms-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-left: 60px;
+        }
+
+        .room-card {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+
+        .room-card.available {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--brown-dark);
+        }
+
+        .room-card.booked {
+            background: linear-gradient(135deg, var(--gold), #8a7548);
+            color: #fff;
+        }
+
+        .room-card.sold {
+            background: linear-gradient(135deg, #6b5a52, var(--brown-dark));
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .room-card.suite {
+            border: 2px solid var(--gold);
+            width: 80px;
+            height: 80px;
+        }
+
+        .room-number {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .room-type {
+            font-size: 0.6rem;
+            opacity: 0.9;
+            text-align: center;
+            padding: 0 3px;
+        }
+
+        .tooltip {
+            position: fixed;
+            background: rgba(64, 52, 46, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 20px;
+            min-width: 320px;
+            max-width: 400px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            border: 1px solid rgba(164, 141, 90, 0.3);
+        }
+
+        .tooltip.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tooltip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(164, 141, 90, 0.3);
+        }
+
+        .tooltip-room-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .tooltip-status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tooltip-status.available {
+            background: rgba(164, 141, 90, 0.3);
+            color: var(--gold-light);
+        }
+
+        .tooltip-status.booked {
+            background: rgba(164, 141, 90, 0.3);
+            color: var(--gold-light);
+        }
+
+        .tooltip-status.sold {
+            background: rgba(107, 90, 82, 0.3);
+            color: #a89a92;
+        }
+
+        .tooltip-category {
+            color: var(--gold);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .tooltip-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .tooltip-item {
+            background: rgba(237, 236, 228, 0.05);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .tooltip-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .tooltip-label {
+            color: var(--beige-dark);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .tooltip-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .tooltip-price {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid rgba(164, 141, 90, 0.3);
+            background: rgba(237, 236, 228, 0.05);
+            color: var(--beige);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-color: transparent;
+            color: var(--brown-dark);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: var(--beige-dark);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .rooms-grid {
+                padding-left: 0;
+                justify-content: center;
+            }
+            
+            .room-card {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .tooltip {
+                min-width: 280px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-top">
+        <img src="Logo.png" alt="Domina" class="logo">
+    </div>
+    
+    <div class="container">
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color color-available"></div>
+                <span>Свободен</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color color-booked"></div>
+                <span>Бронь</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color color-sold"></div>
+                <span>Продан</span>
+            </div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="category-filter" id="categoryFilter"></div>
+
+        <div id="roomsContainer">
+            <div class="loading">Загрузка данных...</div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script>
+        let roomsData = [];
+        let currentFilter = 'all';
+
+        // Определение этажа: 301 -> 3, 1016 -> 10, 1127 -> 11
+        function getFloor(roomNumber) {
+            const numStr = String(roomNumber);
+            if (numStr.length <= 2) return parseInt(numStr) || 1;
+            // Все цифры кроме последних двух - это этаж
+            return parseInt(numStr.slice(0, -2)) || 1;
+        }
+
+        // Парсинг числа с запятой как десятичным разделителем
+        function parseNumber(value) {
+            if (!value) return 0;
+            const str = String(value).replace(/\s/g, '').replace(',', '.');
+            return parseFloat(str) || 0;
+        }
+
+        // Парсинг цены (убираем пробелы, символ рубля, etc)
+        function parsePrice(value) {
+            if (!value) return 0;
+            const str = String(value).replace(/[^\d]/g, '');
+            return parseInt(str) || 0;
+        }
+
+        async function loadCSVData() {
+            try {
+                const response = await fetch('in.csv');
+                const csvText = await response.text();
+                
+                Papa.parse(csvText, {
+                    header: false,
+                    skipEmptyLines: true,
+                    complete: function(results) {
+                        roomsData = [];
+                        const data = results.data;
+                        
+                        // Пропускаем заголовок (первая строка)
+                        for (let i = 1; i < data.length; i++) {
+                            const row = data[i];
+                            if (row[1]) {
+                                const roomNumber = String(row[1]).trim();
+                                if (!roomNumber || isNaN(parseInt(roomNumber))) continue;
+                                
+                                const statusCell = String(row[9] || '').trim().toLowerCase();
+                                let status = 'available';
+                                if (statusCell.includes('продан')) status = 'sold';
+                                else if (statusCell.includes('бронь')) status = 'booked';
+
+                                const category = row[2] ? String(row[2]).replace(/\n/g, ' ').replace(/\s+/g, ' ').trim() : '';
+                                
+                                roomsData.push({
+                                    no: row[0],
+                                    roomNumber: roomNumber,
+                                    floor: getFloor(roomNumber),
+                                    category: category,
+                                    categoryShort: getCategoryShort(category),
+                                    rooms: parseInt(row[3]) || 1,
+                                    livingArea: parseNumber(row[4]),
+                                    bathroomArea: parseNumber(row[5]),
+                                    commonArea: parseNumber(row[6]),
+                                    totalArea: parseNumber(row[7]),
+                                    price: parsePrice(row[8]),
+                                    status: status,
+                                    isSuite: category.includes('Джуниор') || category.includes('Супериор') || category.includes('Люкс')
+                                });
+                            }
+                        }
+
+                        renderStats();
+                        renderFilters();
+                        renderRooms();
+                    },
+                    error: function(error) {
+                        console.error('CSV Parse Error:', error);
+                        document.getElementById('roomsContainer').innerHTML = 
+                            '<div class="loading">Ошибка парсинга CSV файла.</div>';
+                    }
+                });
+            } catch (error) {
+                console.error('Error loading CSV:', error);
+                document.getElementById('roomsContainer').innerHTML = 
+                    '<div class="loading">Ошибка загрузки данных. Убедитесь, что файл in.csv находится в той же папке.</div>';
+            }
+        }
+
+        function getCategoryShort(category) {
+            if (category.includes('Джуниор сюит') || category.includes('JST')) return 'JST';
+            if (category.includes('Супериор') || category.includes('SPR')) return 'SPR';
+            if (category.includes('Экзекьютив Люкс') || category.includes('STE')) return 'STE';
+            if (category.includes('Комфорт') || category.includes('CMF')) return 'CMF';
+            if (category.includes('Классик') || category.includes('CLS')) return 'CLS';
+            return '';
+        }
+
+        function formatPrice(price) {
+            if (!price) return '—';
+            return new Intl.NumberFormat('ru-RU', {
+                style: 'currency',
+                currency: 'RUB',
+                maximumFractionDigits: 0
+            }).format(price);
+        }
+
+        function formatArea(area) {
+            if (!area) return '—';
+            return parseFloat(area).toFixed(1) + ' м²';
+        }
+
+        function renderStats() {
+            const available = roomsData.filter(r => r.status === 'available').length;
+            const booked = roomsData.filter(r => r.status === 'booked').length;
+            const sold = roomsData.filter(r => r.status === 'sold').length;
+
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${roomsData.length}</div>
+                    <div class="stat-label">Всего номеров</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number available">${available}</div>
+                    <div class="stat-label">Свободно</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number booked">${booked}</div>
+                    <div class="stat-label">Бронь</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number sold">${sold}</div>
+                    <div class="stat-label">Продано</div>
+                </div>
+            `;
+        }
+
+        function renderFilters() {
+            const categories = [...new Set(roomsData.map(r => r.categoryShort))].filter(c => c);
+            
+            let html = `<button class="filter-btn active" data-filter="all">Все номера</button>`;
+            
+            const categoryNames = {
+                'CLS': 'Классик',
+                'CMF': 'Комфорт',
+                'JST': 'Джуниор сюит',
+                'SPR': 'Супериор',
+                'STE': 'Экзекьютив Люкс'
+            };
+            
+            // Порядок отображения фильтров
+            const categoryOrder = ['CLS', 'CMF', 'JST', 'SPR', 'STE'];
+            categories.sort((a, b) => categoryOrder.indexOf(a) - categoryOrder.indexOf(b));
+
+            categories.forEach(cat => {
+                html += `<button class="filter-btn" data-filter="${cat}">${categoryNames[cat] || cat}</button>`;
+            });
+
+            document.getElementById('categoryFilter').innerHTML = html;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentFilter = e.target.dataset.filter;
+                    renderRooms();
+                });
+            });
+        }
+
+        function renderRooms() {
+            const filteredRooms = currentFilter === 'all' 
+                ? roomsData 
+                : roomsData.filter(r => r.categoryShort === currentFilter);
+
+            const floors = {};
+            filteredRooms.forEach(room => {
+                if (!floors[room.floor]) {
+                    floors[room.floor] = [];
+                }
+                floors[room.floor].push(room);
+            });
+
+            let html = '';
+            Object.keys(floors).sort((a, b) => a - b).forEach(floor => {
+                const floorRooms = floors[floor].sort((a, b) => parseInt(a.roomNumber) - parseInt(b.roomNumber));
+                
+                html += `
+                    <div class="floor-container">
+                        <div class="floor-header">
+                            <div class="floor-number">${floor}</div>
+                            <div class="floor-title">Этаж ${floor} <span style="color: #E1E1D3; font-weight: normal;">(${floorRooms.length} номеров)</span></div>
+                        </div>
+                        <div class="rooms-grid">
+                `;
+
+                floorRooms.forEach(room => {
+                    html += `
+                        <div class="room-card ${room.status} ${room.isSuite ? 'suite' : ''}" 
+                             data-room='${JSON.stringify(room).replace(/'/g, "&#39;")}'>
+                            <span class="room-number">${room.roomNumber}</span>
+                            <span class="room-type">${room.categoryShort}</span>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('roomsContainer').innerHTML = html || '<div class="loading">Нет номеров для отображения</div>';
+
+            document.querySelectorAll('.room-card').forEach(card => {
+                card.addEventListener('mouseenter', showTooltip);
+                card.addEventListener('mousemove', moveTooltip);
+                card.addEventListener('mouseleave', hideTooltip);
+            });
+        }
+
+        const tooltip = document.getElementById('tooltip');
+
+        function showTooltip(e) {
+            const room = JSON.parse(e.target.closest('.room-card').dataset.room);
+            
+            const statusText = {
+                'available': 'Свободен',
+                'booked': 'Бронь',
+                'sold': 'Продан'
+            };
+
+            tooltip.innerHTML = `
+                <div class="tooltip-header">
+                    <span class="tooltip-room-number">Номер ${room.roomNumber}</span>
+                    <span class="tooltip-status ${room.status}">${statusText[room.status]}</span>
+                </div>
+                <div class="tooltip-category">${room.category}</div>
+                <div class="tooltip-grid">
+                    <div class="tooltip-item">
+                        <div class="tooltip-label">Жилая площадь</div>
+                        <div class="tooltip-value">${formatArea(room.livingArea)}</div>
+                    </div>
+                    <div class="tooltip-item">
+                        <div class="tooltip-label">Ванная</div>
+                        <div class="tooltip-value">${formatArea(room.bathroomArea)}</div>
+                    </div>
+                    <div class="tooltip-item">
+                        <div class="tooltip-label">Общая площадь</div>
+                        <div class="tooltip-value">${formatArea(room.totalArea)}</div>
+                    </div>
+                    <div class="tooltip-item">
+                        <div class="tooltip-label">Комнат</div>
+                        <div class="tooltip-value">${room.rooms}</div>
+                    </div>
+                    <div class="tooltip-item full-width">
+                        <div class="tooltip-label">Стоимость</div>
+                        <div class="tooltip-value tooltip-price">${formatPrice(room.price)}</div>
+                    </div>
+                </div>
+            `;
+
+            tooltip.classList.add('visible');
+            moveTooltip(e);
+        }
+
+        function moveTooltip(e) {
+            const tooltipRect = tooltip.getBoundingClientRect();
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            let x = e.clientX + 20;
+            let y = e.clientY + 20;
+
+            if (x + tooltipRect.width > windowWidth - 20) {
+                x = e.clientX - tooltipRect.width - 20;
+            }
+            if (y + tooltipRect.height > windowHeight - 20) {
+                y = e.clientY - tooltipRect.height - 20;
+            }
+
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+        }
+
+        function hideTooltip() {
+            tooltip.classList.remove('visible');
+        }
+
+        loadCSVData();
+    </script>
+</body>
+</html>
