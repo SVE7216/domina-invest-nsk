@@ -93,11 +93,11 @@
         }
 
         .color-available {
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
         }
 
         .color-booked {
-            background: linear-gradient(135deg, var(--gold), #8a7548);
+            background: linear-gradient(135deg, #FF9800, #FFB74D);
         }
 
         .color-sold {
@@ -128,8 +128,8 @@
             color: var(--white);
         }
 
-        .stat-number.available { color: var(--gold); }
-        .stat-number.booked { color: var(--gold); }
+        .stat-number.available { color: #4CAF50; }
+        .stat-number.booked { color: #FF9800; }
         .stat-number.sold { color: #8b7a72; }
 
         .stat-label {
@@ -195,12 +195,12 @@
         }
 
         .room-card.available {
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            color: var(--brown-dark);
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: #fff;
         }
 
         .room-card.booked {
-            background: linear-gradient(135deg, var(--gold), #8a7548);
+            background: linear-gradient(135deg, #FF9800, #FFB74D);
             color: #fff;
         }
 
@@ -211,8 +211,6 @@
 
         .room-card.suite {
             border: 2px solid var(--gold);
-            width: 80px;
-            height: 80px;
         }
 
         .room-number {
@@ -247,6 +245,7 @@
         .tooltip.visible {
             opacity: 1;
             transform: translateY(0);
+            pointer-events: auto;
         }
 
         .tooltip-header {
@@ -272,13 +271,13 @@
         }
 
         .tooltip-status.available {
-            background: rgba(164, 141, 90, 0.3);
-            color: var(--gold-light);
+            background: rgba(76, 175, 80, 0.3);
+            color: #66BB6A;
         }
 
         .tooltip-status.booked {
-            background: rgba(164, 141, 90, 0.3);
-            color: var(--gold-light);
+            background: rgba(255, 152, 0, 0.3);
+            color: #FFB74D;
         }
 
         .tooltip-status.sold {
@@ -328,6 +327,27 @@
             font-size: 1.2rem;
         }
 
+        .tooltip-btn {
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--brown-dark);
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            pointer-events: auto;
+        }
+
+        .tooltip-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(164, 141, 90, 0.4);
+        }
+
         .category-filter {
             display: flex;
             justify-content: center;
@@ -358,6 +378,340 @@
             padding: 50px;
             font-size: 1.2rem;
             color: var(--beige-dark);
+        }
+
+        /* Popup Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 1100px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-left {
+            padding: 40px;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-image-placeholder {
+            color: #999;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .modal-image-placeholder svg {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .modal-status {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .modal-status.available { color: #4CAF50; }
+        .modal-status.booked { color: #FF9800; }
+        .modal-status.sold { color: #6b5a52; }
+
+        .modal-phone-hint {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-phone {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 2px solid var(--brown);
+            border-radius: 8px;
+            color: var(--brown);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.2s;
+        }
+
+        .modal-phone:hover {
+            background: var(--brown);
+            color: white;
+        }
+
+        .modal-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .modal-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-info-label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .modal-info-value {
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .modal-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-btn-primary {
+            background: var(--gold);
+            color: white;
+            flex: 1;
+        }
+
+        .modal-btn-primary:hover {
+            background: var(--gold-light);
+        }
+
+
+        .modal-right {
+            background: #f8f8f8;
+            padding: 40px 25px;
+            border-left: 1px solid #eee;
+        }
+
+        .similar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .similar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .similar-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .similar-item:hover {
+            background: #f0f0f0;
+        }
+
+        .similar-item.current {
+            background: var(--brown);
+            color: white;
+        }
+
+        .similar-item.current .similar-price {
+            color: white;
+        }
+
+        .similar-floor {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .similar-price {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .similar-item.sold {
+            opacity: 0.5;
+        }
+
+        .similar-item.sold .similar-price {
+            text-decoration: line-through;
+        }
+
+        /* Request Form Modal */
+        .form-modal {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .form-submit:hover {
+            background: var(--gold-light);
+        }
+
+        .form-success {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .form-success svg {
+            width: 60px;
+            height: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .form-success h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-success p {
+            color: #666;
+        }
+
+        @media (max-width: 900px) {
+            .modal {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-right {
+                border-left: none;
+                border-top: 1px solid #eee;
+            }
         }
 
         @media (max-width: 768px) {
@@ -413,6 +767,59 @@
     </div>
 
     <div class="tooltip" id="tooltip"></div>
+
+    <!-- Room Detail Modal -->
+    <div class="modal-overlay" id="roomModal">
+        <div class="modal" id="modalContent">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-left">
+                <div class="modal-image" id="modalImage">
+                    <img src="room1.jpeg" alt="Фото номера">
+                </div>
+                <div class="modal-status" id="modalStatus">Свободно</div>
+                <div class="modal-phone-hint">Обратитесь в отдел продаж по телефону</div>
+                <a href="tel:+73833222516" class="modal-phone">+7 (383) 322-25-16</a>
+                <div class="modal-info-grid" id="modalInfo"></div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-primary" onclick="openRequestForm()">Оставить заявку</button>
+                </div>
+            </div>
+            <div class="modal-right">
+                <div class="similar-title">Варианты на других этажах</div>
+                <div class="similar-list" id="similarList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Form Modal -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="form-modal">
+            <button class="modal-close" onclick="closeRequestForm()">&times;</button>
+            <div id="requestFormContent">
+                <div class="form-title">Оставить заявку</div>
+                <div class="form-subtitle" id="formSubtitle">Номер 301 • I Категория (Классик)</div>
+                <form onsubmit="submitRequest(event)">
+                    <div class="form-group">
+                        <label class="form-label">Ваше имя</label>
+                        <input type="text" class="form-input" placeholder="Введите имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Телефон</label>
+                        <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Комментарий</label>
+                        <textarea class="form-input" rows="3" placeholder="Ваши пожелания..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script>
@@ -631,13 +1038,18 @@
                 card.addEventListener('mouseenter', showTooltip);
                 card.addEventListener('mousemove', moveTooltip);
                 card.addEventListener('mouseleave', hideTooltip);
+                card.addEventListener('click', (e) => openRoomModal(JSON.parse(e.target.closest('.room-card').dataset.room)));
             });
         }
 
         const tooltip = document.getElementById('tooltip');
+        let currentTooltipRoom = null;
+        let tooltipTimeout = null;
 
         function showTooltip(e) {
+            clearTimeout(tooltipTimeout);
             const room = JSON.parse(e.target.closest('.room-card').dataset.room);
+            currentTooltipRoom = room;
             
             const statusText = {
                 'available': 'Свободен',
@@ -673,6 +1085,7 @@
                         <div class="tooltip-value tooltip-price">${formatPrice(room.price)}</div>
                     </div>
                 </div>
+                <button class="tooltip-btn" onclick="openRoomModal(currentTooltipRoom); hideTooltip();">Узнать о номере</button>
             `;
 
             tooltip.classList.add('visible');
@@ -680,6 +1093,7 @@
         }
 
         function moveTooltip(e) {
+            if (!tooltip.classList.contains('visible')) return;
             const tooltipRect = tooltip.getBoundingClientRect();
             const windowWidth = window.innerWidth;
             const windowHeight = window.innerHeight;
@@ -699,8 +1113,163 @@
         }
 
         function hideTooltip() {
-            tooltip.classList.remove('visible');
+            tooltipTimeout = setTimeout(() => {
+                tooltip.classList.remove('visible');
+            }, 100);
         }
+
+        // Tooltip hover to keep it open
+        tooltip.addEventListener('mouseenter', () => clearTimeout(tooltipTimeout));
+        tooltip.addEventListener('mouseleave', () => {
+            tooltip.classList.remove('visible');
+        });
+
+        // Modal Functions
+        let currentRoom = null;
+
+        function openRoomModal(room) {
+            currentRoom = room;
+            const modal = document.getElementById('roomModal');
+            const statusText = {
+                'available': 'Свободно',
+                'booked': 'Бронь',
+                'sold': 'Продан'
+            };
+
+            // Set status
+            const statusEl = document.getElementById('modalStatus');
+            statusEl.textContent = statusText[room.status];
+            statusEl.className = 'modal-status ' + room.status;
+
+            // Set info
+            const pricePerSqm = room.totalArea > 0 ? Math.round(room.price / room.totalArea) : 0;
+            document.getElementById('modalInfo').innerHTML = `
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Стоимость</span>
+                    <span class="modal-info-value">${formatPrice(room.price)}</span>
+                </div>
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Стоимость м²</span>
+                    <span class="modal-info-value">${formatPrice(pricePerSqm)}</span>
+                </div>
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Кол-во комнат</span>
+                    <span class="modal-info-value">${room.rooms}</span>
+                </div>
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Площадь</span>
+                    <span class="modal-info-value">${formatArea(room.totalArea)}</span>
+                </div>
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Номер</span>
+                    <span class="modal-info-value">${room.roomNumber}</span>
+                </div>
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Этаж</span>
+                    <span class="modal-info-value">${room.floor}</span>
+                </div>
+            `;
+
+            // Find similar rooms (same category, different floors)
+            const similarRooms = roomsData
+                .filter(r => r.categoryShort === room.categoryShort && r.roomNumber !== room.roomNumber)
+                .sort((a, b) => b.floor - a.floor)
+                .slice(0, 8);
+
+            let similarHtml = '';
+            similarRooms.forEach(r => {
+                const isCurrent = r.roomNumber === room.roomNumber;
+                similarHtml += `
+                    <div class="similar-item ${isCurrent ? 'current' : ''} ${r.status === 'sold' ? 'sold' : ''}" 
+                         onclick="openRoomModal(roomsData.find(x => x.roomNumber === '${r.roomNumber}'))">
+                        <span class="similar-floor">${r.floor} этаж</span>
+                        <span class="similar-price">${formatPriceShort(r.price)}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('similarList').innerHTML = similarHtml || '<div style="text-align: center; color: #999;">Нет похожих номеров</div>';
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('roomModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function formatPriceShort(price) {
+            if (!price) return '—';
+            if (price >= 1000000) {
+                return (price / 1000000).toFixed(1).replace('.0', '') + ' млн';
+            }
+            return formatPrice(price);
+        }
+
+        function openRequestForm() {
+            if (!currentRoom) return;
+            document.getElementById('formSubtitle').textContent = `Номер ${currentRoom.roomNumber} • ${currentRoom.category.split('(')[0].trim()}`;
+            document.getElementById('requestFormContent').innerHTML = `
+                <div class="form-title">Оставить заявку</div>
+                <div class="form-subtitle">Номер ${currentRoom.roomNumber} • ${currentRoom.category.split('(')[0].trim()}</div>
+                <form onsubmit="submitRequest(event)">
+                    <div class="form-group">
+                        <label class="form-label">Ваше имя</label>
+                        <input type="text" class="form-input" placeholder="Введите имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Телефон</label>
+                        <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Комментарий</label>
+                        <textarea class="form-input" rows="3" placeholder="Ваши пожелания..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Отправить заявку</button>
+                </form>
+            `;
+            document.getElementById('requestModal').classList.add('active');
+        }
+
+        function closeRequestForm() {
+            document.getElementById('requestModal').classList.remove('active');
+        }
+
+        function submitRequest(e) {
+            e.preventDefault();
+            document.getElementById('requestFormContent').innerHTML = `
+                <div class="form-success">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    <h3>Заявка отправлена!</h3>
+                    <p>Наш менеджер свяжется с вами в ближайшее время</p>
+                </div>
+            `;
+            setTimeout(() => {
+                closeRequestForm();
+            }, 3000);
+        }
+
+        // Close modals on overlay click
+        document.getElementById('roomModal').addEventListener('click', (e) => {
+            if (e.target.id === 'roomModal') closeModal();
+        });
+        document.getElementById('requestModal').addEventListener('click', (e) => {
+            if (e.target.id === 'requestModal') closeRequestForm();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeRequestForm();
+            }
+        });
 
         loadCSVData();
     </script>
